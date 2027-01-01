@@ -1,16 +1,17 @@
-FROM ubuntu:latest
+# The full (non-slim) image ships Tk, which turtle needs.
+FROM python:3.14-trixie
 
-WORKDIR /code
+COPY --from=ghcr.io/astral-sh/uv:0.14 /uv /uvx /bin/
 
-#COPY requirements.txt .
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends mpg123 \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN apt-get update && apt-get install -y \
-    python3.9 \
-    python3-tk \
-    alsa-utils \
-    mpg123
+WORKDIR /app
+ENV UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1
 
-COPY src/ .
+COPY pyproject.toml uv.lock .python-version README.md ./
+COPY src ./src
+RUN uv sync --locked --no-dev
 
-CMD [ "python3.9", "./Pong_Clone.py" ]
-#CMD ["/usr/bin/xclock"]
+CMD ["uv", "run", "--no-dev", "pongclone"]

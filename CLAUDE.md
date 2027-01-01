@@ -16,14 +16,14 @@ Per-model advice, when the model changes: [`docs/MODEL-ADVICE.md`](docs/MODEL-AD
 
 ## 1. What this project is
 
-<TBD>
+A two-paddle tennis-court game built on Python's standard-library `turtle`, for people
+playing at one keyboard or against a computer opponent. It deliberately has no third-party
+runtime dependencies, no network play, and no frame-rate cap.
 
-<two sentences: what it produces, for whom, and what it deliberately does not do>
-
-- **Stack:** python · **Run:** `<the one command — e.g. uv run PongClone …>` ·
+- **Stack:** python · **Run:** `uv run pongclone` ·
   **Layout and invariants:** `architecture.md` — read it before adding a module, a stage, or a
   dependency between packages; do not re-derive it from the tree, and do not summarise it here.
-- <domain doc, if any> — read it before <moment> *(e.g. `MODEL.md` before writing a record; delete this line if there is none)*
+- `openspec/specs/` — read the capability's spec before changing game behaviour.
 
 ## 2. Where the data lives — and who owns it
 
