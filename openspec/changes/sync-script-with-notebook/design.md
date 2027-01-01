@@ -13,7 +13,7 @@ The `.py` already has nbconvert's `# In[n]:` cell markers, so it was made with `
 **Non-Goals:**
 - Restructuring the game into modules or classes.
 - Changing the Dockerfile's base image or Python version.
-- Fixing the Travis smoke test that runs without a display. That's a separate concern and gets its own change.
+- Publishing the Docker image from CI. Travis was retired in `retire-travis-ci`; a publish job is a separate change.
 
 ## Decisions
 
@@ -26,10 +26,10 @@ Keeping `Pong_Clone.py` committed means the image build and `python3 src/Pong_Cl
 *Alternative:* run nbconvert in the Dockerfile. Rejected: it adds jupyter to a runtime image that only needs Tk.
 
 ### CI check by regenerating and comparing
-The Travis stage runs `pip install nbconvert`, then `jupyter nbconvert --to script src/Pong_Clone.ipynb --stdout > /tmp/Pong_Clone.py`, then `diff -u src/Pong_Clone.py /tmp/Pong_Clone.py`. Pin the nbconvert version so the output stays byte-stable.
+A `notebook-sync` job in `.github/workflows/ci.yml` runs `pip install nbconvert`, then `jupyter nbconvert --to script src/Pong_Clone.ipynb --stdout > /tmp/Pong_Clone.py`, then `diff -u src/Pong_Clone.py /tmp/Pong_Clone.py`. Pin the nbconvert version so the output stays byte-stable.
 
 ## Risks / Trade-offs
 
 - [Different nbconvert versions produce slightly different headers] → Pin the version in CI and in the README command.
-- [The published `latest` image changes its layout suddenly] → Bump `VERSION` in `.travis.yml` from 0.3 to 0.4 so the old image stays available by tag.
+- [Anyone building the image by hand gets the new layout] → Mention the change in the README; there's no automated publish to version.
 - [The full-screen window (`setup(1.0, 1.0)`) may be too big when run through Docker and X11] → Check this manually in task 2.2. If it's a problem, raise it as a separate change.

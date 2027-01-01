@@ -11,8 +11,7 @@
 
 ## 3. CI drift check
 
-- [ ] 3.1 In `.travis.yml`, add a `sync check` stage before the build stage that installs the pinned nbconvert, exports the notebook to stdout and runs `diff -u` against `src/Pong_Clone.py`. Check it by pushing a branch where only the notebook is edited and watching the stage fail, then re-export and watch it pass.
-- [ ] 3.2 Bump `VERSION` in `.travis.yml` from 0.3 to 0.4. Check that both stages use the new tag.
+- [ ] 3.1 In `.github/workflows/ci.yml`, add a `notebook-sync` job (needs: detect) that installs the pinned nbconvert, exports the notebook to stdout and runs `diff -u` against `src/Pong_Clone.py`. Check it by pushing a branch where only the notebook is edited and watching the job fail, then re-export and watch it pass.
 
 ## 4. Documentation
 
