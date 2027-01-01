@@ -2,7 +2,7 @@
 
 ## Why
 
-Development happens in `src/Pong_Clone.ipynb`, but the Docker image and Travis run `src/Pong_Clone.py`. That file is an older export: 800×600 white-on-black field, no strength bars, no border constants. So everyone who runs the published image gets a different game from the one in the specs. That older game also has a real bug: player 2's O and L keys change **paddle A's** swing strength. Nothing currently notices when the two files drift apart.
+Development happens in `src/Pong_Clone.ipynb`, but the Docker image runs `src/Pong_Clone.py`. That file is an older export: 800×600 white-on-black field, no strength bars, no border constants. So everyone who runs the published image gets a different game from the one in the specs. That older game also has a real bug: player 2's O and L keys change **paddle A's** swing strength. Nothing currently notices when the two files drift apart.
 
 ## What Changes
 
@@ -25,5 +25,5 @@ _None._
 
 - `src/Pong_Clone.py`: fully regenerated. **BREAKING** for anyone relying on the old 800×600 layout in the image.
 - `src/Pong_Clone.ipynb`: one variable renamed.
-- `.travis.yml`: a new sync-check stage that installs `nbconvert`.
+- `.github/workflows/ci.yml`: a new `notebook-sync` job that installs `nbconvert`.
 - `README.md`: says the `.py` is generated and how to regenerate it. Also fixes the `--priveleged` typo in the Docker command.

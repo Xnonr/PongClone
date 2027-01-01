@@ -128,3 +128,6 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# claude-meta protocol state (HANDOFF.md, feedback, settings backups)
+.local/
