@@ -13,7 +13,7 @@ When the ball's x goes past the right border (650), the system SHALL add 1 to pl
 - **THEN** score1 goes up by 1
 
 ### Requirement: Re-serve after a point
-After a point, the system SHALL play `AirPlaneDing.mp3`, put the ball back at (0, 0) and serve toward the player who just conceded: rightward (+dx) after B scores and leftward (-dx) after A scores. The serve uses a random vertical angle (see ball-physics). The system SHALL also flip the `ballHit` flag.
+After a point, the system SHALL play `AirPlaneDing.mp3`, put the ball back at (0, 0) and serve toward the player who just scored: rightward (+dx) after B scores and leftward (-dx) after A scores. The serve uses a random vertical angle (see ball-physics). The system SHALL also flip which side the ball is heading toward.
 
 #### Scenario: Serve after B scores
 - **WHEN** player B scores
