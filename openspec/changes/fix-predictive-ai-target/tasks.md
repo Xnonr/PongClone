@@ -2,16 +2,15 @@
 
 ## 1. Pure prediction function
 
-- [ ] 1.1 In `src/Pong_Clone.ipynb`, add `predictInterceptY(x, y, dx, dy, targetX, top, bottom)`, which folds `y + t·dy` into [bottom + 10, top - 10] with no turtle calls. Put it in a cell that can be imported or run without opening the game window, and check that `python3 -c` can call it with no display.
-- [ ] 1.2 Add `tests/test_prediction.py` (standard-library `unittest`). It should cover a direct shot, one bounce, several bounces, and a ball heading left. It should also run a randomised comparison (at least 5,000 cases) against a frame-by-frame simulation of `moveBall` and the wall rules of `borderChecking`, allowing at most 15 units of error. Check that `python3 -m unittest discover tests` passes.
+- [x] 1.1 Add `pongclone.ai.predict_intercept_y(ball, target_x)`, which runs the game's movement and wall rules on a copy and uses no turtle. Check that `tests/test_ai.py` imports it with no display.
+- [x] 1.2 Add tests for a direct shot, one bounce, a ball heading left, and 5,000 random shots compared exactly with a frame-by-frame run. Check that `uv run pytest` passes.
 
 ## 2. Wire into the game
 
-- [ ] 2.1 Rewrite `predictBallMovement` so it picks the target from `ball.dx` (`paddleB.xcor() - 10` or `paddleA.xcor() + 10`), calls `predictInterceptY` and sets `ballScoreYCor`. Remove the old bounce-counting code and the `xCorBasline` variable. Check that `grep -n xCorBasline src/Pong_Clone.ipynb` finds nothing.
-- [ ] 2.2 Update the main loop and the `predictBallMovement` call so the paddles are passed in. Then play 0-player Predictive Classic for 2 minutes and check that no point is scored.
-- [ ] 2.3 Play 1-player Predictive Advanced: move paddle A sideways and check that paddle B still lines up with balls coming toward it.
+- [x] 2.1 `Game._update_prediction` targets the receiving paddle's `face_x` when |x| < 5. Check that `grep -rn xCorBasline src` finds nothing.
+- [x] 2.2 0-player Predictive self-play scores no point in 20,000 frames. Check `tests/test_game.py::test_predictive_self_play_keeps_rally_going`.
+- [ ] 2.3 Play 1-player Predictive Advanced by hand: move paddle A sideways and check that paddle B still lines up with incoming balls.
 
 ## Workflow follow-up
 
-- Apply `sync-script-with-notebook` (or regenerate `Pong_Clone.py` by hand) so the Docker image includes the fix.
-- Archive with `openspec archive fix-predictive-ai-target` after review. This merges the delta into `openspec/specs/ai-opponents/spec.md`.
+- Archive with `openspec archive fix-predictive-ai-target` after the manual check and review.

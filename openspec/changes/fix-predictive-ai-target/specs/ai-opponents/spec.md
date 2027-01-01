@@ -15,4 +15,4 @@ When Predictive mode is on and the ball is within 5 units of the centre line (|x
 
 #### Scenario: Bounce path accuracy
 - **WHEN** the ball crosses the centre line with |dx| between 0.75 and 3 and |dy| between 0.5 and 3, and bounces off the sidelines any number of times
-- **THEN** `ballScoreYCor` is within 15 units of the y at which a frame-by-frame run of the game's movement and wall rules reaches the receiving paddle's face
+- **THEN** `ballScoreYCor` equals the y at which a frame-by-frame run of the game's movement and wall rules reaches the receiving paddle's face
