@@ -10,7 +10,7 @@
 - [x] 2.1 Write the pure core (`config`, `model`, `physics`, `ai`, `game`) from the notebook's logic, with the `fix-predictive-ai-target` intercept. Cover it with `tests/`, and check that `uv run pytest` passes.
 - [x] 2.2 Write the turtle shell (`render`, `audio`, `app`, `__main__`). Check that `uv run mypy src` reports no errors.
 - [x] 2.3 Check that `uv run ruff check .` and `uv run ruff format --check .` exit 0.
-- [ ] 2.4 Smoke-test that `uv run pongclone` opens the window, the three dialogs work, and the match plays. This is a manual check. The renderer alone was smoke-tested for 300 Advanced frames without the dialogs.
+- [x] 2.4 Smoke-test that `uv run pongclone` opens the window, the three dialogs work, and the match plays. This is a manual check; it was confirmed by hand after the canvas-centring fix.
 
 ## 3. Packaging and docs
 

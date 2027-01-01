@@ -48,7 +48,24 @@ def open_window() -> turtle._Screen:
     screen.bgcolor("black")
     screen.setup(1.0, 1.0, startx=0, starty=0)
     screen.tracer(0)
+    _centre_canvas(screen)
     return screen
+
+
+def _centre_canvas(screen: turtle._Screen) -> None:
+    """Centre (0, 0) in the window.
+
+    Turtle keeps a 400x300 scroll region; with a larger window, Tk 9 anchors it at the
+    top-left, so the court's centre lands near the window's corner and the left and top
+    of the court are cut off. Sizing the scroll region to the window re-centres it.
+    """
+    canvas = screen.getcanvas()
+    canvas.winfo_toplevel().update_idletasks()
+    width, height = screen.window_width(), screen.window_height()
+    screen.screensize(width, height)
+    canvas.config(scrollregion=(-width // 2, -height // 2, width // 2, height // 2))
+    canvas.xview_moveto(0)
+    canvas.yview_moveto(0)
 
 
 def _ask(
