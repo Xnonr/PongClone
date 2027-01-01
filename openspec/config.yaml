@@ -1,0 +1,39 @@
+schema: spec-driven
+
+context: |
+  Specs in openspec/specs/ were reverse-engineered from the existing code (2026-12-31).
+  The canonical source is src/Pong_Clone.ipynb; src/Pong_Clone.py is an older export
+  (800x600 field, white-on-black) and is what the Dockerfile currently runs.
+  Coordinates are turtle world units with (0,0) at the window centre.
+  The game runs on Python 3 with the standard-library turtle (Tk) module only.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
