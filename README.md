@@ -35,13 +35,14 @@ Press `p` to pause and `q` to quit.
 
 ## Development
 
+`make help` lists every target. The usual ones:
+
 ```sh
-uv sync                        # create .venv from uv.lock
-uv run pytest                  # game-logic tests; no display needed
-uv run ruff check .            # lint
-uv run ruff format .           # format
-uv run mypy src                # strict type-check
-pre-commit install             # run the same checks, and more, on every commit
+make sync        # create .venv from uv.lock
+make check       # ruff lint and format check, mypy --strict, pytest (what CI runs)
+make format      # apply ruff fixes and formatting
+make run         # play the game
+pre-commit install   # run the same checks, and more, on every commit
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, type-check, tests, shellcheck and a gitleaks
@@ -50,11 +51,20 @@ secret scan on every push and pull request.
 The code layout is described in [`architecture.md`](architecture.md). The behaviour
 specifications are in [`openspec/specs/`](openspec/specs/).
 
-## Docker
+## Docker (local)
+
+Images are built with `docker buildx` against your current Docker context, for example
+[Colima](https://github.com/abiosoft/colima). Nothing is pushed to a registry.
 
 ```sh
-docker build -t pongclone .
-docker run -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix --device /dev/snd pongclone
+make docker-build          # build pongclone:dev for this machine and load it
+make docker-smoke          # check the image without a display: package, Tk, sounds, mpg123
+make docker-buildx-check   # build linux/amd64 and linux/arm64, keep nothing
+make docker-run DISPLAY_ENV=host.docker.internal:0   # play; needs an X server
+make docker-clean          # remove the image
 ```
 
-The container needs an X11 display from the host.
+Set `IMAGE`, `TAG`, `PLATFORM`, `PLATFORMS` or `BUILDER` to override the defaults.
+`docker-run` needs an X server the container can reach. On macOS that's XQuartz with
+"Allow connections from network clients" turned on, then `xhost +localhost`. On Linux,
+pass `DISPLAY_ENV=$DISPLAY` and mount `/tmp/.X11-unix`.
