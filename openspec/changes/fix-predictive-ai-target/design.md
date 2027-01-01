@@ -21,15 +21,14 @@
 The target x is `paddleB.xcor() - 10` when `dx > 0` and `paddleA.xcor() + 10` when `dx < 0`. These are the same offsets `paddleBallCollision` uses.
 *Alternative:* hard-code ±590. Rejected: in Advanced mode a human opponent's paddle can be anywhere between 50 and 600 from the centre, and a fixed value would move out of step with the border constants.
 
-### Fold the path instead of counting bounces
-Work out the unbounded position `y* = y + t·dy`, where `t = |targetX - x| / |dx|`. Then reflect it into the band [-290, 290] using a triangle wave with period `4·290`. This is exact for ideal bounces, branch-free, and short.
-*Alternative:* fix the existing `numBounces` / `wholeRatio` arithmetic. Rejected: it's hard to check, and the simulation showed about 12 units of error remaining even with the typo fixed.
+### Simulate the path instead of counting bounces
+Run the game's own `step` and `bounce_off_walls` on a copy of the ball until it reaches the target x. Nothing changes the velocity before the paddle, so the result is exact, including the wall clamping. It takes at most about 800 cheap steps, once per centre-line crossing.
+*Alternatives:* fix the `numBounces` / `wholeRatio` arithmetic, or fold the path with a triangle wave. Both were rejected. The fold was implemented first, and it was up to 11 units off because it ignores the clamp. Combined with the AI's ±50 dead zone, that lost a point in 0-player Predictive self-play.
 
 ### Pure function plus a thin wrapper
-Add `predictInterceptY(x, y, dx, dy, targetX, top, bottom) -> float` with no turtle access. `predictBallMovement` keeps its current role: it reads the objects, calls the function and sets `ballScoreYCor`. This lets `tests/test_prediction.py` import and test the function. The function has to sit in the module above the game-start code, or be guarded so it can be imported alone. tasks.md 1.1 covers this.
+`pongclone.ai.predict_intercept_y(ball, target_x)` uses no turtle. `predictBallMovement` keeps its current role: it reads the objects, calls the function and sets `ballScoreYCor`. This lets `tests/test_prediction.py` import and test the function. It lives in the package's pure core (see `modernize-python-project`).
 
 ## Risks / Trade-offs
 
-- [The game clamps y to ±290 on the frame it crosses the wall, so the real path shifts by up to one `dy` step per bounce] → The accuracy limit in the spec is 15 units, well inside the paddle's ±50 reach. The test compares against a frame-by-frame simulation that uses the game's own clamping rules.
+- [The prediction drifts from the real movement rules] → It calls the same `physics` functions the game uses, and a test compares it with a separate frame-by-frame run over 5,000 random shots.
 - [A stronger AI is harder to beat in 1-player Predictive mode] → That's intended. Its 26-frame reaction delay and 50-unit steps still limit it.
-- [Importing the game module for tests opens a window] → Keep the pure function importable without starting the game (task 1.1).
